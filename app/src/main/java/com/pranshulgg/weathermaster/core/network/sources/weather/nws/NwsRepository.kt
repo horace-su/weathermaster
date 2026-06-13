@@ -25,10 +25,9 @@ import com.pranshulgg.weathermaster.data.repository.WeatherRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.UnknownHostException
-import javax.inject.Inject
 
 
-class NwsRepository @Inject constructor(
+class NwsRepository constructor(
     val dao: LocationsDao,
     val weatherDao: WeatherDao,
     val nwsDao: NwsDao,

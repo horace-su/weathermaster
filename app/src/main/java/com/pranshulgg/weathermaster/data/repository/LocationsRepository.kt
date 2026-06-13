@@ -14,18 +14,16 @@ import com.pranshulgg.weathermaster.data.local.mapper.weather.toDomain
 import com.pranshulgg.weathermaster.data.provider.DeviceLocation
 import com.pranshulgg.weathermaster.data.provider.GetDeviceLocation
 import com.pranshulgg.weathermaster.feature.intro.toDomain
-import dagger.hilt.android.qualifiers.ApplicationContext
-import jakarta.inject.Inject
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resumeWithException
 
-class LocationsRepository @Inject constructor(
+class LocationsRepository constructor(
     private val dao: LocationsDao,
     private val airQualityDao: AirQualityDao,
-    @param:ApplicationContext private val context: Context
+    private val context: Context
 ) {
 
     class Callbacks {

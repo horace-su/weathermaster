@@ -28,7 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.navigation.NavController
 import com.pranshulgg.weathermaster.R
 import com.pranshulgg.weathermaster.core.model.domain.location.Location
@@ -60,7 +60,7 @@ data class SearchUiState(
 @Composable
 fun SearchScreen(navController: NavController) {
 
-    val viewModel: SearchScreenViewModel = hiltViewModel()
+    val viewModel: SearchScreenViewModel = koinViewModel()
     val results = viewModel.results
     val loading = viewModel.loading
     val uiState by viewModel.uiState

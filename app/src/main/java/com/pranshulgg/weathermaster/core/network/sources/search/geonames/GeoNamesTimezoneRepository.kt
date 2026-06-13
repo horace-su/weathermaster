@@ -1,9 +1,8 @@
 package com.pranshulgg.weathermaster.core.network.sources.search.geonames
 
-import jakarta.inject.Inject
 
 
-class GeoNamesTimezoneRepository @Inject constructor(private val api: GeoNamesTimezoneApi) {
+class GeoNamesTimezoneRepository constructor(private val api: GeoNamesTimezoneApi) {
 
     suspend fun getTimeZone(latitude: Double, longitude: Double): GeoNamesTimezoneItem? {
         val response = api.getTimezone(latitude, longitude)

@@ -4,9 +4,8 @@ import com.pranshulgg.weathermaster.core.model.domain.weather.WeatherBlock
 import com.pranshulgg.weathermaster.core.model.domain.weather.toDomain
 import com.pranshulgg.weathermaster.data.local.dao.weather.WeatherBlocksDao
 import com.pranshulgg.weathermaster.data.local.entity.weather.blocks.WeatherBlockEntity
-import javax.inject.Inject
 
-class WeatherBlocksRepository @Inject constructor(
+class WeatherBlocksRepository constructor(
     private val weatherBlocksDao: WeatherBlocksDao
 ) {
     suspend fun saveBlocks(blocks: List<WeatherBlock>, isDaily: Boolean) {

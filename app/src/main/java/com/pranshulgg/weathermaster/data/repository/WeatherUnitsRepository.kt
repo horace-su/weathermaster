@@ -9,13 +9,12 @@ import com.pranshulgg.weathermaster.core.model.weather.WindSpeedUnits
 import com.pranshulgg.weathermaster.data.local.dao.weather.WeatherUnitsDao
 import com.pranshulgg.weathermaster.data.local.mapper.weather.toDomain
 import com.pranshulgg.weathermaster.data.local.mapper.weather.toEntity
-import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 
-class WeatherUnitsRepository @Inject constructor(
+class WeatherUnitsRepository constructor(
     private val dao: WeatherUnitsDao
 ) {
 

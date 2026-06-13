@@ -26,7 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.pranshulgg.weathermaster.R
@@ -58,8 +58,8 @@ fun LocationsScreen(
     isTabletLike: Boolean = false
 ) {
 
-    val viewModel: LocationsScreenViewModel = hiltViewModel()
-    val weatherViewModel: WeatherViewModel = hiltViewModel()
+    val viewModel: LocationsScreenViewModel = koinViewModel()
+    val weatherViewModel: WeatherViewModel = koinViewModel()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val uiState = viewModel.uiState
 

@@ -9,12 +9,9 @@ import com.pranshulgg.weathermaster.core.model.domain.weather.WeatherUnits
 import com.pranshulgg.weathermaster.data.repository.LocationsRepository
 import com.pranshulgg.weathermaster.data.repository.WeatherBlocksRepository
 import com.pranshulgg.weathermaster.data.repository.WeatherUnitsRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class DailyScreenViewModel @Inject constructor(
+class DailyScreenViewModel constructor(
     private val locationsRepo: LocationsRepository,
     private val weatherBlocksRepository: WeatherBlocksRepository,
     private val weatherUnitsRepository: WeatherUnitsRepository

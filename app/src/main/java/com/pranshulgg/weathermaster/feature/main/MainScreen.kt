@@ -11,7 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.navigation.NavController
 import com.pranshulgg.weathermaster.core.model.domain.airquality.AirQuality
 import com.pranshulgg.weathermaster.core.model.domain.weather.WeatherUnits
@@ -45,10 +45,10 @@ data class MainScreenUiState(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(navController: NavController) {
-    val weatherViewModel: WeatherViewModel = hiltViewModel()
+    val weatherViewModel: WeatherViewModel = koinViewModel()
     val uiState by weatherViewModel.uiState
     val location = uiState.weather?.location
-    val viewModel: MainScreenViewModel = hiltViewModel()
+    val viewModel: MainScreenViewModel = koinViewModel()
 
 
 

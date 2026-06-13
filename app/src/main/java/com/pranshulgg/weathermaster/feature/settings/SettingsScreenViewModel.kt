@@ -8,14 +8,11 @@ import com.pranshulgg.weathermaster.core.model.weather.PressureUnits
 import com.pranshulgg.weathermaster.core.model.weather.TemperatureUnits
 import com.pranshulgg.weathermaster.core.model.weather.WindSpeedUnits
 import com.pranshulgg.weathermaster.data.repository.WeatherUnitsRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
-import jakarta.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-@HiltViewModel
-class SettingsScreenViewModel @Inject constructor(
+class SettingsScreenViewModel constructor(
     private val weatherUnitsRepo: WeatherUnitsRepository
 ) : ViewModel() {
 

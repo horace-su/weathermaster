@@ -1,7 +1,16 @@
 package com.pranshulgg.weathermaster
 
 import android.app.Application
-import dagger.hilt.android.HiltAndroidApp
+import com.pranshulgg.weathermaster.core.di.appModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 
-@HiltAndroidApp
-class WeatherMasterApplication : Application()
+class WeatherMasterApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidContext(this@WeatherMasterApplication)
+            modules(appModule)
+        }
+    }
+}

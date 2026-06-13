@@ -1,6 +1,5 @@
 package com.pranshulgg.weathermaster.core.di
 
-import android.content.Context
 import com.pranshulgg.weathermaster.core.network.sources.airquality.openmeteo.OpenMeteoAqiApi
 import com.pranshulgg.weathermaster.core.network.sources.airquality.openmeteo.OpenMeteoAqiRepository
 import com.pranshulgg.weathermaster.core.network.sources.search.geonames.GeoNamesSearchApi
@@ -14,148 +13,65 @@ import com.pranshulgg.weathermaster.core.network.sources.weather.nws.NwsReposito
 import com.pranshulgg.weathermaster.core.network.sources.weather.openmeteo.OpenMeteoApi
 import com.pranshulgg.weathermaster.core.network.sources.weather.openmeteo.OpenMeteoRepository
 import com.pranshulgg.weathermaster.data.local.WeatherMasterDatabase
-import com.pranshulgg.weathermaster.data.local.dao.airquality.AirQualityDao
-import com.pranshulgg.weathermaster.data.local.dao.location.LocationsDao
-import com.pranshulgg.weathermaster.data.local.dao.weather.WeatherBlocksDao
-import com.pranshulgg.weathermaster.data.local.dao.weather.WeatherDao
-import com.pranshulgg.weathermaster.data.local.dao.weather.WeatherUnitsDao
-import com.pranshulgg.weathermaster.data.local.dao.weather.nws.NwsDao
+import com.pranshulgg.weathermaster.data.provider.SearchRepositoryProvider
+import com.pranshulgg.weathermaster.data.provider.WeatherRepositoryProvider
 import com.pranshulgg.weathermaster.data.repository.LocationsRepository
 import com.pranshulgg.weathermaster.data.repository.WeatherBlocksRepository
 import com.pranshulgg.weathermaster.data.repository.WeatherDataReconcilerRepository
 import com.pranshulgg.weathermaster.data.repository.WeatherUnitsRepository
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
+import com.pranshulgg.weathermaster.feature.daily.DailyScreenViewModel
+import com.pranshulgg.weathermaster.feature.intro.IntroScreenViewModel
+import com.pranshulgg.weathermaster.feature.locations.LocationsScreenViewModel
+import com.pranshulgg.weathermaster.feature.main.MainScreenViewModel
+import com.pranshulgg.weathermaster.feature.search.SearchScreenViewModel
+import com.pranshulgg.weathermaster.feature.settings.SettingsScreenViewModel
+import com.pranshulgg.weathermaster.feature.shared.WeatherViewModel
+import org.koin.android.ext.koin.androidContext
+import org.koin.androidx.viewmodel.dsl.viewModelOf
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.module
 
-@Module
-@InstallIn(SingletonComponent::class)
-object AppModule {
+val appModule = module {
 
-    @Provides
-    @Singleton
-    fun provideDatabase(
-        @ApplicationContext context: Context
-    ): WeatherMasterDatabase =
-        WeatherMasterDatabase.getInstance(context)
+    // ---- Database & DAOs (factory methods → lambda) ----
+    single { WeatherMasterDatabase.getInstance(androidContext()) }
+    single { get<WeatherMasterDatabase>().locationsDao() }
+    single { get<WeatherMasterDatabase>().weatherDao() }
+    single { get<WeatherMasterDatabase>().weatherUnitsDao() }
+    single { get<WeatherMasterDatabase>().weatherBlocksDao() }
+    single { get<WeatherMasterDatabase>().airQualityDao() }
+    single { get<WeatherMasterDatabase>().nwsDao() }
 
-    @Provides
-    fun provideLocationDao(db: WeatherMasterDatabase) =
-        db.locationsDao()
+    // ---- Network APIs (factory methods → lambda) ----
+    single { OpenMeteoApi.create() }
+    single { OpenMeteoSearchApi.create() }
+    single { GeoNamesSearchApi.create() }
+    single { GeoNamesTimezoneApi.create() }
+    single { OpenMeteoAqiApi.create() }
+    single { NwsApi.create() }
 
-    @Provides
-    fun provideWeatherDataDao(db: WeatherMasterDatabase) =
-        db.weatherDao()
+    // ---- Repositories (constructor DSL → introspectable by verify()) ----
+    singleOf(::OpenMeteoRepository)
+    singleOf(::NwsRepository)
+    singleOf(::LocationsRepository)
+    singleOf(::WeatherUnitsRepository)
+    singleOf(::WeatherBlocksRepository)
+    singleOf(::OpenMeteoSearchRepository)
+    singleOf(::GeoNamesSearchRepository)
+    singleOf(::GeoNamesTimezoneRepository)
+    singleOf(::OpenMeteoAqiRepository)
+    singleOf(::WeatherDataReconcilerRepository)
 
-    @Provides
-    fun provideWeatherUnitsDao(db: WeatherMasterDatabase) =
-        db.weatherUnitsDao()
+    // ---- Providers ----
+    singleOf(::WeatherRepositoryProvider)
+    singleOf(::SearchRepositoryProvider)
 
-    @Provides
-    fun provideWeatherBlocksDao(db: WeatherMasterDatabase) =
-        db.weatherBlocksDao()
-
-    @Provides
-    fun provideAirQualityDao(db: WeatherMasterDatabase) = db.airQualityDao()
-
-    @Provides
-    fun provideNwsDao(db: WeatherMasterDatabase) = db.nwsDao()
-
-    @Provides
-    @Singleton
-    fun provideOpenMeteoApi(): OpenMeteoApi = OpenMeteoApi.create()
-
-    @Provides
-    @Singleton
-    fun provideOpenMeteoSearchApi(): OpenMeteoSearchApi = OpenMeteoSearchApi.create()
-
-    @Provides
-    @Singleton
-    fun provideGeoNamesSearchApi(): GeoNamesSearchApi = GeoNamesSearchApi.create()
-
-    @Provides
-    @Singleton
-    fun provideGeoNamesTimezoneApi(): GeoNamesTimezoneApi = GeoNamesTimezoneApi.create()
-
-    @Provides
-    @Singleton
-    fun provideOpenMeteoAqiApi(): OpenMeteoAqiApi = OpenMeteoAqiApi.create()
-
-    @Provides
-    @Singleton
-    fun provideNwsApi(): NwsApi = NwsApi.create()
-
-    @Provides
-    @Singleton
-    fun provideOpenMeteoRepository(
-        dao: LocationsDao,
-        api: OpenMeteoApi,
-        weatherDao: WeatherDao
-    ): OpenMeteoRepository = OpenMeteoRepository(dao, weatherDao, api)
-
-
-    @Provides
-    @Singleton
-    fun provideLocationsRepository(
-        dao: LocationsDao,
-        airQualityDao: AirQualityDao,
-        @ApplicationContext context: Context
-    ): LocationsRepository = LocationsRepository(dao, airQualityDao, context)
-
-
-    @Provides
-    @Singleton
-    fun provideWeatherUnitsRepository(dao: WeatherUnitsDao): WeatherUnitsRepository =
-        WeatherUnitsRepository(dao)
-
-    @Provides
-    @Singleton
-    fun provideWeatherBlocksRepository(
-        weatherBlocksDao: WeatherBlocksDao
-    ): WeatherBlocksRepository =
-        WeatherBlocksRepository(weatherBlocksDao)
-
-    @Provides
-    @Singleton
-    fun provideOpenMeteoSearchRepository(
-        api: OpenMeteoSearchApi
-    ): OpenMeteoSearchRepository = OpenMeteoSearchRepository(api)
-
-    @Provides
-    @Singleton
-    fun provideGeoNamesSearchRepository(
-        api: GeoNamesSearchApi
-    ): GeoNamesSearchRepository = GeoNamesSearchRepository(api)
-
-    @Provides
-    @Singleton
-    fun provideGeoNamesTimezoneRepository(api: GeoNamesTimezoneApi): GeoNamesTimezoneRepository =
-        GeoNamesTimezoneRepository(api)
-
-    @Provides
-    @Singleton
-    fun provideOpenMeteoAqiRepository(
-        api: OpenMeteoAqiApi,
-        dao: AirQualityDao
-    ): OpenMeteoAqiRepository =
-        OpenMeteoAqiRepository(api, dao)
-
-    @Provides
-    @Singleton
-    fun provideNwsRepository(
-        api: NwsApi,
-        dao: LocationsDao,
-        weatherDao: WeatherDao,
-        nwsDao: NwsDao
-    ): NwsRepository = NwsRepository(dao, weatherDao, nwsDao, api)
-
-    @Provides
-    @Singleton
-    fun provideWeatherDataReconcilerRepository(
-        nwsDao: NwsDao,
-        locationsDao: LocationsDao
-    ): WeatherDataReconcilerRepository = WeatherDataReconcilerRepository(nwsDao, locationsDao)
+    // ---- ViewModels ----
+    viewModelOf(::WeatherViewModel)
+    viewModelOf(::MainScreenViewModel)
+    viewModelOf(::DailyScreenViewModel)
+    viewModelOf(::SearchScreenViewModel)
+    viewModelOf(::LocationsScreenViewModel)
+    viewModelOf(::SettingsScreenViewModel)
+    viewModelOf(::IntroScreenViewModel)
 }

@@ -17,9 +17,8 @@ import com.pranshulgg.weathermaster.data.repository.WeatherRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.UnknownHostException
-import javax.inject.Inject
 
-class OpenMeteoRepository @Inject constructor(
+class OpenMeteoRepository constructor(
     val dao: LocationsDao,
     val weatherDao: WeatherDao,
     val api: OpenMeteoApi

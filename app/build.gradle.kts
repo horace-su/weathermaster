@@ -4,7 +4,6 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     id("com.google.devtools.ksp") version "2.3.4"
-    id("com.google.dagger.hilt.android")
     id("androidx.room")
 }
 
@@ -101,10 +100,9 @@ dependencies {
     implementation(libs.androidx.appcompat)
 
     coreLibraryDesugaring(libs.desugar.jdk.libs)
-    implementation(libs.androidx.hilt.navigation.compose)
     ksp(libs.room.compiler)
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.android.compiler)
+    implementation(libs.koin.android)
+    implementation(libs.koin.androidx.compose)
     implementation(libs.reorderable)
 
     implementation(libs.androidx.foundation.layout)
@@ -112,6 +110,7 @@ dependencies {
     implementation(libs.core.splashscreen)
 
     testImplementation(libs.junit)
+    testImplementation(libs.koin.test)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

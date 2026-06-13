@@ -3,10 +3,9 @@ package com.pranshulgg.weathermaster.data.repository
 import com.pranshulgg.weathermaster.core.model.sources.WeatherSource
 import com.pranshulgg.weathermaster.data.local.dao.location.LocationsDao
 import com.pranshulgg.weathermaster.data.local.dao.weather.nws.NwsDao
-import jakarta.inject.Inject
 
 
-class WeatherDataReconcilerRepository @Inject constructor(
+class WeatherDataReconcilerRepository constructor(
     private val nwsDao: NwsDao,
     private val locationDao: LocationsDao
 ) {

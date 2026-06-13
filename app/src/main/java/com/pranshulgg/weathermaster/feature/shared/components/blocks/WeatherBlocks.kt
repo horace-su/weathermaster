@@ -14,7 +14,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import com.pranshulgg.weathermaster.core.model.domain.airquality.AirQuality
 import com.pranshulgg.weathermaster.core.model.domain.weather.WeatherUnits
 import com.pranshulgg.weathermaster.core.model.domain.weather.Weather
@@ -70,7 +70,7 @@ fun WeatherBlocks(
     dailyIndex: Int = 0
 ) {
 
-    val viewModel: WeatherViewModel = hiltViewModel()
+    val viewModel: WeatherViewModel = koinViewModel()
 
 
     val rainForTheDay = UnitConverter.convertPrecipitation(

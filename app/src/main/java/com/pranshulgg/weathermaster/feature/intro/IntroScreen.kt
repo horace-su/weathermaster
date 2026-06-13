@@ -32,7 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.navigation.NavController
 import com.pranshulgg.weathermaster.R
 import com.pranshulgg.weathermaster.core.model.sources.WeatherSource
@@ -53,7 +53,7 @@ import java.util.TimeZone
 fun IntroScreen(navController: NavController) {
 
     val context = LocalContext.current
-    val viewModel: IntroScreenViewModel = hiltViewModel()
+    val viewModel: IntroScreenViewModel = koinViewModel()
     var isLoading by remember { mutableStateOf(false) }
 
     val requestLocation = rememberLocationPermissionLauncher(

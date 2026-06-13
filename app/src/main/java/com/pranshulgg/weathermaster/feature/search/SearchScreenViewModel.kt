@@ -17,13 +17,10 @@ import com.pranshulgg.weathermaster.core.prefs.AppPrefsState
 import com.pranshulgg.weathermaster.core.ui.snackbar.SnackbarManager
 import com.pranshulgg.weathermaster.data.provider.SearchRepositoryProvider
 import com.pranshulgg.weathermaster.data.repository.LocationsRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class SearchScreenViewModel @Inject constructor(
+class SearchScreenViewModel constructor(
     val repo: SearchRepositoryProvider,
     val locationsRepo: LocationsRepository,
     val geoNamesTimezoneRepository: GeoNamesTimezoneRepository

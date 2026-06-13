@@ -11,9 +11,8 @@ import com.pranshulgg.weathermaster.data.local.mapper.airquality.toEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.UnknownHostException
-import javax.inject.Inject
 
-class OpenMeteoAqiRepository @Inject constructor(
+class OpenMeteoAqiRepository constructor(
     private val api: OpenMeteoAqiApi,
     private val dao: AirQualityDao
 ) {

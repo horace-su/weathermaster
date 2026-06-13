@@ -21,7 +21,6 @@ import com.pranshulgg.weathermaster.data.repository.WeatherBlocksRepository
 import com.pranshulgg.weathermaster.data.repository.WeatherDataReconcilerRepository
 import com.pranshulgg.weathermaster.data.repository.WeatherUnitsRepository
 import com.pranshulgg.weathermaster.feature.main.MainScreenWeatherUiState
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -30,10 +29,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class WeatherViewModel @Inject constructor(
+class WeatherViewModel constructor(
     private val repo: WeatherRepositoryProvider,
     private val locationsRepo: LocationsRepository,
     appWeatherUnitsRepo: WeatherUnitsRepository,

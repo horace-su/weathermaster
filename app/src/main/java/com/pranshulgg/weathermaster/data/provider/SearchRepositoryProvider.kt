@@ -4,9 +4,8 @@ import com.pranshulgg.weathermaster.core.model.sources.SearchSource
 import com.pranshulgg.weathermaster.core.network.sources.search.geonames.GeoNamesSearchRepository
 import com.pranshulgg.weathermaster.core.network.sources.search.openmeteo.OpenMeteoSearchRepository
 import com.pranshulgg.weathermaster.data.repository.SearchRepository
-import javax.inject.Inject
 
-class SearchRepositoryProvider @Inject constructor(
+class SearchRepositoryProvider constructor(
     private val openMeteoSearchRepository: OpenMeteoSearchRepository,
     private val geoNamesSearchRepository: GeoNamesSearchRepository
 
